@@ -457,6 +457,80 @@ Covers:
 
 Needs: utest
 
+## Copies du gabarit vérifiées
+
+`req~copies-du-gabarit-verifiees~1`
+
+**Statut : approuvée**
+
+Un projet instancié DOIT déclarer les fichiers qu'il a repris du gabarit, avec
+la version reprise, et dire pour chacun s'il est identique ou adapté, avec la
+raison de l'adaptation. Une porte du projet DOIT refuser qu'une copie déclarée
+identique soit modifiée sur place, sans réseau ni accès au gabarit.
+L'instanciation DOIT dresser cette déclaration.
+
+Rationale:
+Une correction du gabarit ne peut remplacer une copie que si l'on sait que le
+projet ne l'a pas modifiée. Constaté sur huit projets : la même porte vivait
+en neuf copies et cinq versions, sans que rien ne dise lesquelles étaient en
+retard et lesquelles étaient adaptées.
+
+Critères d'acceptation :
+
+- Étant donné une copie déclarée identique, quand son contenu change, alors la
+  porte échoue en nommant le fichier ; quand seules changent ses lignes de
+  trace (étiquette de couverture, « Exigence servie »), alors elle passe.
+- Étant donné une copie déclarée adaptée avec sa raison, quand son contenu
+  change, alors la porte passe ; sans raison, elle échoue.
+- Étant donné un fichier déclaré mais absent, un doublon, un genre inconnu ou
+  un manifeste vide, quand la porte s'exécute, alors elle échoue.
+- Étant donné un projet tout juste instancié, quand la porte s'exécute, alors
+  elle passe, et les fichiers réglés à l'instanciation sont déclarés adaptés.
+
+Covers:
+- feat~gouvernance-agnostique~1
+
+Needs: dsn, impl, utest
+
+## Répercussion outillée du gabarit
+
+`req~repercussion-outillee~1`
+
+**Statut : approuvée**
+
+Le gabarit DOIT fournir un outil qui nomme, pour chaque projet, les fichiers
+repris en retard sur lui, et qui prépare dans une branche à part leur mise à
+jour, en gardant les lignes de trace du projet. Cet outil NE DOIT PAS modifier
+l'arbre de travail du projet, écraser une adaptation, committer ni pousser.
+
+Rationale:
+Une correction répercutée à la main ne l'est pas : elle s'arrête au projet où
+elle a été faite. Mais une nouvelle version d'une porte peut révéler des
+constats, que le projet doit traiter selon ses propres règles.
+
+Critères d'acceptation :
+
+- Étant donné une copie identique en retard, quand l'alignement est préparé,
+  alors elle prend la version du gabarit et garde les lignes de trace du projet.
+- Étant donné une copie adaptée, quand la correction s'y fusionne sans conflit,
+  alors elle est fusionnée et signalée à relire ; sinon elle n'est pas touchée
+  et le conflit est nommé.
+- Étant donné un fichier ajouté au gabarit depuis l'inscription, quand
+  l'alignement est préparé, alors il est ajouté au projet et nommé ; un fichier
+  que le projet a déclaré ne pas reprendre ne revient pas.
+- Étant donné une copie identique modifiée sur place, quand l'alignement est
+  préparé, alors elle n'est pas touchée et elle est nommée.
+- Étant donné un projet dont l'arbre de travail porte un travail en cours,
+  quand l'alignement est préparé, alors cet arbre et sa branche sont inchangés
+  et aucun commit n'est créé.
+- Étant donné un projet introuvable ou non inscrit, quand l'outil s'exécute,
+  alors il le dit, traite les autres et échoue.
+
+Covers:
+- feat~gouvernance-agnostique~1
+
+Needs: dsn, impl, utest
+
 ## Journalisation vérifiée des projets Rust
 
 `req~journalisation-verifiee~1`

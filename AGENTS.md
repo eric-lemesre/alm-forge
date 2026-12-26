@@ -78,6 +78,8 @@ dans `tools/*.sh`, appelables directement sans aucun runner.
 | `task matrice` | `sh tools/matrice.sh` | matrice de traçabilité (**informative**, absente de `task ci`) dans `docs/tracabilite/matrice.md` |
 | `task regen` | — | régénère feuille de route, suivi de revue, audit, badges, avancement, matrice |
 | `task issues` | `sh tools/issues.sh` | conformité des issues (**hors porte** : réseau requis) |
+| `task gabarit` | `sh tools/gabarit.sh` | fichiers repris du gabarit : une copie identique ne se modifie pas sur place (ADR-0024) |
+| `task aligner -- etat` | `sh tools/aligner.sh …` | répercute le gabarit dans les projets (`etat`, `preparer`, `inscrire`) |
 | `task hooks` | `git config core.hooksPath .githooks` | installe les hooks git du dépôt |
 | `task init -- --nom N --porteur P` | `sh tools/init.sh …` | instancie le gabarit (une seule fois) |
 | `task setup` | `sh tools/setup.sh` | accueil après clone : bootstrap + hooks + portes |

@@ -100,6 +100,16 @@ tasks:
     cmds:
       - sh tools/journalisation.sh
 
+  gabarit:
+    desc: Fichiers repris du gabarit (une copie identique ne se modifie pas sur place)
+    cmds:
+      - sh tools/gabarit.sh
+
+  aligner:
+    desc: "Répercute le gabarit dans les projets : task aligner -- etat | preparer | inscrire <dossier>"
+    cmds:
+      - sh tools/aligner.sh {{.CLI_ARGS}}
+
   bootstrap:
     desc: "Dépendances, flux consenti : socle + modules projet (tools/bootstrap.d/)"
     cmds:

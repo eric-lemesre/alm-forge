@@ -166,6 +166,14 @@ sed_inplace() {
 
 annee="$(date +%Y)"
 
+# Fichiers du gabarit tels qu'ils arrivent, avant toute personnalisation :
+# l'étape 12 en dresse le manifeste du projet (ADR-0024).
+ORIGINE="$(mktemp)"
+trap 'rm -f "${ORIGINE}" "${ORIGINE}.brut"' EXIT INT TERM
+git ls-files | sh tools/gabarit.sh --perimetre | while IFS= read -r f; do
+    if v="$(git rev-parse -q --verify ":${f}")"; then printf '%s\t%s\n' "${v}" "${f}" ; fi
+done > "${ORIGINE}"
+
 echo "1/13 — Retrait des tags de couverture du gabarit dans les documents conservés"
 # L'outillage est balayé par MOTIF et non par énumération. La liste explicite
 # qu'il y avait ici oubliait tout script ajouté au gabarit après elle : le tag
@@ -578,20 +586,48 @@ echo "12/13 — Retrait de l'outillage d'instanciation, devenu sans objet"
 # La ligne du test, dans la liste des tests joués en parallèle :
 # « titre<TAB>commande ».
 sed_inplace '/^test — instanciation	sh tools\/init-test\.sh$/d' tools/ci.sh
+sed_inplace '/^test — répercussion du gabarit	sh tools\/aligner-test\.sh$/d' tools/ci.sh
 retirer_bloc 'tools/init.sh' Taskfile.yml
+retirer_bloc 'tools/aligner.sh' Taskfile.yml
+retirer_bloc 'tools/aligner.sh' templates/orchestrators/justfile
 retirer_bloc 'tools/init.sh' templates/orchestrators/justfile
 # Contrat de dépôt : la SEULE ligne du tableau des commandes qui cite le
 # script. Un retrait par paragraphe emporterait le tableau entier.
 sed_inplace '/`sh tools\/init\.sh …`/d' AGENTS.md
+sed_inplace '/`sh tools\/aligner\.sh …`/d' AGENTS.md
 sed_inplace 's/(`init`, `setup`/(`setup`/' templates/orchestrators/README.md
-rm -f tools/init-test.sh
+# L'alignement part du gabarit vers les projets : il reste dans le gabarit.
+rm -f tools/init-test.sh tools/aligner.sh tools/aligner-test.sh
 # Ce script s'efface en dernier. Le shell garde le fichier ouvert par son
 # descripteur : le délier n'interrompt pas l'exécution en cours.
 rm -f tools/init.sh
 # Retirés de l'index aussi : la matrice se dresse depuis « git ls-files », et
 # les y laisser la figeait avec deux fichiers absents — la porte anti-dérive
 # refusait alors le premier commit du projet (constaté le 2026-10-31).
-git rm -q --cached --ignore-unmatch tools/init.sh tools/init-test.sh >/dev/null 2>&1 || true
+git rm -q --cached --ignore-unmatch tools/init.sh tools/init-test.sh tools/aligner.sh tools/aligner-test.sh >/dev/null 2>&1 || true
+
+# [impl->req~copies-du-gabarit-verifiees~1]
+# Manifeste des fichiers repris (ADR-0024) : identiques, sauf ceux que les
+# choix d'instanciation viennent de modifier.
+if [ "${LANGUE}" = "en" ]; then
+    entete_gabarit="# Files taken from the alm-forge template. Format and rules: tools/gabarit.sh."
+    raison_gabarit="set at instantiation"
+else
+    entete_gabarit="# Fichiers repris du gabarit alm-forge. Format et règles : tools/gabarit.sh."
+    raison_gabarit="réglé à l'instanciation"
+fi
+{
+    printf '%s\n' "${entete_gabarit}"
+    while IFS="$(printf '\t')" read -r v f; do
+        [ -f "${f}" ] || continue
+        git cat-file blob "${v}" > "${ORIGINE}.brut"
+        e="$(sh tools/gabarit.sh --empreinte "${f}")"
+        if [ "${e}" = "$(sh tools/gabarit.sh --empreinte "${ORIGINE}.brut")" ]
+        then printf '=\t%s\t%s\t%s\n' "${f}" "${v}" "${e}"
+        else printf '~\t%s\t%s\t%s\n' "${f}" "${v}" "${raison_gabarit}" ; fi
+    done < "${ORIGINE}"
+} > tools/gabarit.txt
+git add tools/gabarit.txt >/dev/null 2>&1 || true
 
 # [impl->req~rattachement-code-exigence~1]
 # Code hérité du gabarit : ses traces sont retirées (étape 1) et ses

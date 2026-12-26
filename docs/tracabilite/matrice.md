@@ -23,7 +23,7 @@ Vue de synthèse, informative : elle n'ajoute aucun contrôle à `task trace` (O
   - `impl` — .github/ISSUE_TEMPLATE/proposition-exigence.yml:1
   - `impl` — .github/ISSUE_TEMPLATE/proposition-organisation.yml:1
   - `impl` — docs/methode/11-cycle-de-vie-issues.md:4
-  - `impl` — tools/init.sh:392
+  - `impl` — tools/init.sh:400
 
 #### `req~issues-triage-priorites~2`
 
@@ -198,7 +198,7 @@ Vue de synthèse, informative : elle n'ajoute aucun contrôle à `task trace` (O
 - Couvertures réelles (3) :
   - `impl` — tools/hooks/commit-msg.sh:25
   - `utest` — tools/init-test.sh:3
-  - `impl` — tools/init.sh:199
+  - `impl` — tools/init.sh:207
 
 #### `req~politique-langue~1`
 
@@ -206,7 +206,7 @@ Vue de synthèse, informative : elle n'ajoute aucun contrôle à `task trace` (O
 - Needs: dsn, impl, utest
 - Couvertures réelles (2) :
   - `utest` — tools/init-test.sh:4
-  - `impl` — tools/init.sh:241
+  - `impl` — tools/init.sh:249
 
 #### `req~portabilite-forges~1`
 
@@ -246,6 +246,24 @@ Vue de synthèse, informative : elle n'ajoute aucun contrôle à `task trace` (O
 - Needs: utest
 - Couvertures réelles (1) :
   - `utest` — tools/rust-kit-test.sh:3
+
+#### `req~copies-du-gabarit-verifiees~1`
+
+- Niveau normatif : DOIT
+- Needs: dsn, impl, utest
+- Couvertures réelles (4) :
+  - `utest` — tools/gabarit-test.sh:2
+  - `impl` — tools/gabarit.sh:2
+  - `utest` — tools/init-test.sh:6
+  - `impl` — tools/init.sh:609
+
+#### `req~repercussion-outillee~1`
+
+- Niveau normatif : DOIT
+- Needs: dsn, impl, utest
+- Couvertures réelles (2) :
+  - `utest` — tools/aligner-test.sh:2
+  - `impl` — tools/aligner.sh:2
 
 #### `req~journalisation-verifiee~1`
 
@@ -288,10 +306,10 @@ Vue de synthèse, informative : elle n'ajoute aucun contrôle à `task trace` (O
 - Needs: impl, utest
 - Couvertures réelles (6) :
   - `impl` — tools/checks-test.sh:69
-  - `utest` — tools/init-test.sh:207
-  - `utest` — tools/init-test.sh:242
-  - `impl` — tools/init.sh:223
-  - `impl` — tools/init.sh:517
+  - `utest` — tools/init-test.sh:220
+  - `utest` — tools/init-test.sh:255
+  - `impl` — tools/init.sh:231
+  - `impl` — tools/init.sh:525
   - `impl` — tools/socle-test.sh:92
 
 ### spec/02-exigences/ingenierie-exigences.md
@@ -454,13 +472,13 @@ Vue de synthèse, informative : elle n'ajoute aucun contrôle à `task trace` (O
 - Needs: impl, utest
 - Couvertures réelles (4) :
   - `utest` — tools/init-test.sh:5
-  - `impl` — tools/init.sh:596
+  - `impl` — tools/init.sh:632
   - `utest` — tools/rattachement-test.sh:2
   - `impl` — tools/rattachement.sh:2
 
 ### Bilan (couvertures réelles)
 
-50/50 exigence(s) testable(s) couverte(s) par au moins une trace réelle (100.0 %).
+52/52 exigence(s) testable(s) couverte(s) par au moins une trace réelle (100.0 %).
 
 ## 2. L'inverse — outillage sans exigence
 
@@ -497,5 +515,5 @@ Fichiers d'outillage (`tools/`, hooks git, gabarits de forge) qui ne portent AUC
 - `tools/bump.sh`
 - `tools/journaux-revisions-editoriales.txt`
 
-**Total : 13/76 fichier(s) d'outillage sans trace de traçabilité.**
+**Total : 13/80 fichier(s) d'outillage sans trace de traçabilité.**
 
