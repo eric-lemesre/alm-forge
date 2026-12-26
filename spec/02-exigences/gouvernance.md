@@ -501,6 +501,13 @@ Critères d'acceptation :
   type, dont le nom désigne un secret (liste réglable) en `String` ou
   `Option<String>`, quand la porte s'exécute, alors elle échoue ; un secret
   dans un type masquant, ou un type sans `Debug` dérivé, passe.
+- Étant donné le même secret en `&str` ou sous un conteneur qui le montre
+  (`Vec`, `Box`…), ou des attributs écrits sur plusieurs lignes, quand la
+  porte s'exécute, alors elle échoue ; un nom déclaré anodin (`token_type`,
+  liste réglable) passe (D-2026-12-01).
+- Étant donné un élément sous `#[cfg(test)]`, quand la porte s'exécute, alors
+  lui seul est sauté et la suite du fichier est jugée ; un fichier dont la
+  lecture se perd fait échouer la porte (D-2026-12-01).
 - Étant donné un commentaire, le module de tests, un fichier non suivi par
   git ou une dérogation `journal: admis — <raison>`, quand la porte
   s'exécute, alors ils ne comptent pas ; une dérogation sans raison compte.
@@ -512,18 +519,19 @@ Needs: dsn, impl, utest
 
 ## Erreur journalisée par son affichage
 
-`req~journal-erreur-sans-debug~1`
+`req~journal-erreur-sans-debug~2`
 
 **Statut : approuvée**
 
 Là où le projet instancié compile du Rust, un événement du journal (`trace!`
 à `error!`, de `tracing` ou de `log`) NE DOIT PAS enregistrer une erreur par
-son `Debug` — forme courte (`?error`, `?err`, `?e`, `?cause`) ou champ nommé
-d'après l'erreur (`erreur = ?…`) —, et la porte de journalisation DOIT le
+son `Debug` — forme courte (`?error`, `?err`, `?e`, `?cause`), champ nommé
+d'après l'erreur (`erreur = ?…`) ou texte du message (`{e:?}`, `{:?}` et son
+argument) —, et la porte de journalisation DOIT le
 constater, binaires compris. L'erreur s'enregistre par son affichage
 (`%error`), réduit au besoin à ce qui ne porte aucun contenu. Une
 dérogation DOIT porter sa raison, comme pour les autres règles de la porte
-(D-2026-11-04).
+(D-2026-11-04, D-2026-12-01).
 
 Rationale:
 Le `Debug` d'une erreur de base de données porte son détail (« la clé (…)
@@ -538,6 +546,9 @@ Critères d'acceptation :
   `erreur_base = ?err`, sur une ou plusieurs lignes, dans une bibliothèque
   ou un binaire, quand la porte s'exécute, alors elle échoue en nommant la
   ligne du champ.
+- Étant donné un événement dont le message contient `{e:?}`, ou `{:?}`
+  rapproché d'un argument nommé d'après l'erreur, quand la porte s'exécute,
+  alors elle échoue en nommant la ligne du message.
 - Étant donné `error = %error`, le `Debug` d'une valeur qui n'est pas une
   erreur, l'opérateur `?` hors d'un événement, ou une dérogation motivée,
   quand la porte s'exécute, alors elle passe.
