@@ -5,6 +5,16 @@ versionnement : [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Ajouté
+
+- **Répercussion du gabarit dans les projets** (exigences
+  `req~copies-du-gabarit-verifiees~1` et `req~repercussion-outillee~1`,
+  ADR-0024) : `tools/aligner.sh` dit quels projets sont en retard et prépare
+  une branche dans chacun ; dans un projet, `tools/gabarit.txt` déclare les
+  fichiers repris et la porte `tools/gabarit.sh` refuse qu'une copie identique
+  soit modifiée sur place. Un projet antérieur s'inscrit par
+  `sh tools/aligner.sh inscrire <dossier>`.
+
 ### Corrigé
 
 - **Angles morts de la porte de journalisation** (exigences
@@ -12,7 +22,7 @@ versionnement : [SemVer](https://semver.org/lang/fr/).
   D-2026-12-01, constaté à l'essai sur un projet aval) : la porte voit
   désormais les attributs sur plusieurs lignes, `cfg_attr`, un secret en
   `&str` ou sous un conteneur, `{e:?}` dans un message, et le code placé
-  après un `#[cfg(test)]`. Elle ne compte plus `token_type` (liste
+  après un `#[cfg(test)]` ou un module `#![cfg(test)]`. Elle ne compte plus `token_type` (liste
   `JOURNAL_NOMS_ANODINS`) ni le contenu des chaînes et des commentaires de
   fin de ligne, et échoue si sa lecture se perd. Un projet instancié qui
   reprend `tools/journalisation.sh` et son test peut voir de nouveaux

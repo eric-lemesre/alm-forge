@@ -3,6 +3,7 @@
 # [utest->req~politique-attribution-agents~2]
 # [utest->req~politique-langue~1]
 # [utest->req~rattachement-code-exigence~1]
+# [utest->req~copies-du-gabarit-verifiees~1]
 # Test mécanisé du script d'instanciation : exécute tools/init.sh sur des
 # copies temporaires et vérifie les critères d'acceptation des quatre
 # arbitrages (identité, attribution des agents, langue, cycle de vie des
@@ -56,6 +57,18 @@ esac
 if [ ! -d "${TA}/templates/en" ] || [ ! -f "${TA}/README.en.md" ]; then
     echo "ÉCHEC [A] : le défaut fr-en doit conserver le bilinguisme" >&2 ; fail=1
 fi
+# Manifeste des fichiers repris (ADR-0024) : présent, accepté, et sensible.
+if [ -e "${TA}/tools/aligner.sh" ] || grep -rqs 'tools/aligner' "${TA}/AGENTS.md" "${TA}/Taskfile.yml" "${TA}/tools/ci.sh" "${TA}/templates"; then
+    echo "ÉCHEC [A] : l'outil d'alignement, propre au gabarit, subsiste" >&2 ; fail=1
+fi
+if ! grep -q '^=	tools/liens.sh	' "${TA}/tools/gabarit.txt" || ! grep -q '^~	tools/ci.sh	' "${TA}/tools/gabarit.txt" || ! sh "${TA}/tools/gabarit.sh" >/dev/null; then
+    echo "ÉCHEC [A] : manifeste des fichiers du gabarit absent ou faux" >&2 ; fail=1
+fi
+cp "${TA}/tools/liens.sh" "${TA}/liens.sauve" ; echo '# retouche' >> "${TA}/tools/liens.sh"
+if sh "${TA}/tools/gabarit.sh" >/dev/null 2>&1; then
+    echo "ÉCHEC [A] : une copie du gabarit retouchée passe la porte" >&2 ; fail=1
+fi
+cat "${TA}/liens.sauve" > "${TA}/tools/liens.sh" ; rm "${TA}/liens.sauve"
 # Politique par défaut : déclaration obligatoire (diligence, ADR-0011).
 printf 'feat: sujet valide\n' > "${TA}/msg-attr"
 if (cd "${TA}" && sh tools/hooks/commit-msg.sh msg-attr) 2>/dev/null; then
