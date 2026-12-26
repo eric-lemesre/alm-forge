@@ -255,7 +255,7 @@ Vue de synthèse, informative : elle n'ajoute aucun contrôle à `task trace` (O
   - `utest` — tools/journalisation-test.sh:2
   - `impl` — tools/journalisation.sh:2
 
-#### `req~journal-erreur-sans-debug~1`
+#### `req~journal-erreur-sans-debug~2`
 
 - Niveau normatif : DOIT
 - Needs: impl, utest

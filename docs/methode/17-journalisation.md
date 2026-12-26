@@ -3,7 +3,7 @@
 Règles de journalisation des projets Rust instanciés depuis le gabarit.
 Décision : [ADR-0022](../adr/0022-journaliser-selon-des-regles-verifiees.md) ;
 exigences du gabarit (domaine gouvernance) : `req~journalisation-verifiee~1`
-et `req~journal-erreur-sans-debug~1`.
+et `req~journal-erreur-sans-debug~2`.
 
 Le journal sert l'exploitation et la sécurité : savoir ce qui s'est passé,
 pour qui, combien de temps, et pourquoi ça a échoué — sans jamais devenir une
@@ -19,15 +19,18 @@ compiler :
 | Règle | Constat qui fait échouer |
 | --- | --- |
 | A — règle 1 | une bibliothèque (paquet doté d'un `src/lib.rs`, hors `src/main.rs` et `src/bin/`) installe l'abonné : `set_global_default`, `.init()` d'un abonné `tracing_subscriber`, `env_logger` |
-| B — règle 2 | un `#[instrument]` sans `skip_all` |
-| C — règle 2 | un type qui dérive `Debug` porte un secret en `String` ou `Option<String>` (champ ou nouveau type dont le nom désigne un secret ; liste réglable par `JOURNAL_MOTS_SECRETS`) |
+| B — règle 2 | un `#[instrument]` sans `skip_all`, même posé par `cfg_attr` |
+| C — règle 2 | un type qui dérive `Debug` porte un secret en `String` ou `&str`, nu ou sous un conteneur qui le montre (`Option`, `Vec`, `Box`…) — champ ou nouveau type dont le nom désigne un secret ; liste réglable par `JOURNAL_MOTS_SECRETS`, noms anodins (`token_type`) par `JOURNAL_NOMS_ANODINS` |
 | D — règle 1 | une bibliothèque écrit par `println!`, `eprintln!`, `print!`, `eprint!` ou `dbg!` |
-| E — règle 3 | un événement (`trace!` à `error!`) enregistre une erreur par son `Debug` : `?error`, `?err`, `?e`, `?cause`, ou `erreur = ?…` (binaires compris ; D-2026-11-04) |
+| E — règle 3 | un événement (`trace!` à `error!`) enregistre une erreur par son `Debug` : `?error`, `?err`, `?e`, `?cause`, `erreur = ?…`, ou dans le message `{e:?}` et `{:?}` avec son argument (binaires compris ; D-2026-11-04, D-2026-12-01) |
 
 Dérogation : `// journal: admis — <raison>` sur la ligne ou celle qui la
-précède ; sans raison, elle ne compte pas. Limites assumées : lecture
-textuelle, module de tests supposé en fin de fichier. Les autres règles
-relèvent de la revue (ch. 7) et des tests du projet (règle 8).
+précède ; sans raison, elle ne compte pas. L'élément placé sous un
+`#[cfg(test)]` est sauté, lui seul ; une lecture qui se perd fait échouer la
+porte au lieu de la rendre muette. Limites assumées : la porte lit le texte,
+sans connaître les types ni les macros du projet. **La passer ne prouve pas
+l'absence de fuite** : une donnée personnelle, une valeur saisie ou un secret
+mal nommé lui échappent. Les autres règles relèvent de la revue (ch. 7) et des tests du projet (règle 8).
 
 ## Règle 1 — `tracing`, structuré, initialisé par le seul binaire
 
