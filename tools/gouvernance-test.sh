@@ -24,6 +24,14 @@ fail=0
 
 D="${TMP}/depot"
 
+# Les données de synthèse sont en français. Dans un projet instancié en « en »,
+# le lexique installé ne les reconnaîtrait pas : on y prend le vocabulaire
+# bilingue. Les langues « fr » et « fr-en » gardent le lexique installé.
+LANGUE_INSTALLEE="$(. "${ROOT}/tools/lexique.sh"; echo "${LEXIQUE_LANGUE}")"
+if [ "${LANGUE_INSTALLEE}" = "en" ]; then
+    LEXIQUE_LANGUE="fr-en" ; export LEXIQUE_LANGUE
+fi
+
 prepare() {
     rm -rf "${D}"
     mkdir -p "${D}/tools" "${D}/spec/02-exigences" "${D}/docs/decisions" \
@@ -515,7 +523,7 @@ cas_echec badges "badge de version non régénéré"
 # C'est le défaut corrigé sur socle-test par ADR-0002, resté sur celui-ci : un
 # test qui affirme le contraire de la règle installée n'échoue pas une fois,
 # il échoue toujours, et finit désactivé.
-LANGUE="$(. "${ROOT}/tools/lexique.sh"; echo "${LEXIQUE_LANGUE}")"
+LANGUE="${LANGUE_INSTALLEE}"
 echo "gouvernance-test — lexique : langue constatée = ${LANGUE}"
 
 case "${LANGUE}" in
@@ -544,11 +552,18 @@ case "${LANGUE}" in
     en)
         echo "gouvernance-test — lexique : en « en », le verdict anglais est le seul admis"
         prepare
+        # Sous le lexique installé, et non le bilingue des données de synthèse :
+        # l'exigence passe en anglais, sinon l'audit ne la verrait pas.
+        sed -e 's/^\*\*Statut : ACTIVE\*\*/**Status: ACTIVE**/' \
+            -e 's/^\*\*Statut : approuvée\*\*/**Status: approved**/' \
+            "${D}/spec/02-exigences/domaine.md" > "${D}/x" && \
+            mv "${D}/x" "${D}/spec/02-exigences/domaine.md"
         sed 's/| conforme |/| compliant |/' "${D}/docs/audit/domaine.md" > "${D}/x" && \
             mv "${D}/x" "${D}/docs/audit/domaine.md"
-        (cd "${D}" && sh tools/audit.sh --ecrire >/dev/null 2>&1 || true)
-        if ! porte audit; then
+        (cd "${D}" && LEXIQUE_LANGUE=en sh tools/audit.sh --ecrire >/dev/null 2>&1 || true)
+        if ! (cd "${D}" && LEXIQUE_LANGUE=en sh tools/audit.sh) > "${D}/x" 2>&1; then
             echo "ÉCHEC : audit — un verdict anglais doit être accepté en langue « en »" >&2
+            sed 's/^/        /' "${D}/x" >&2
             fail=1
         fi
         ;;
