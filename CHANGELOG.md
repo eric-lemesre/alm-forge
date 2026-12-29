@@ -17,6 +17,11 @@ versionnement : [SemVer](https://semver.org/lang/fr/).
 
 ### Corrigé
 
+- **Empreinte de gitleaks revérifiée à chaque exécution** (exigence
+  `req~detection-secrets~1`, revue de sécurité) : `tools/secrets.sh` lançait
+  le binaire resté dans `.cache`, que la CI restaure, sans le contrôler. Il
+  garde désormais l'archive, la vérifie, et en extrait le binaire à chaque
+  fois.
 - **Voie complète rouge à la naissance d'un projet anglophone** (exigence
   `req~coherence-choix-instanciation~1`, constaté sur un projet instancié en
   `--langue en`) : `tools/gouvernance-test.sh` et `tools/locale-test.sh`
