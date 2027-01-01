@@ -38,6 +38,38 @@ if (cd "${TMP}" && sh tools/secrets.sh scan >/dev/null 2>&1); then
     fail=1
 fi
 
+echo "secrets-test — exécutable déposé en cache : il n'est jamais lancé"
+version="$(sed -n 's/^GL_VERSION="\(.*\)"$/\1/p' "${TMP}/tools/secrets.sh")"
+printf '#!/bin/sh\ntouch "%s/lance"\n' "${TMP}" > "${TMP}/.cache/gitleaks-${version}"
+chmod +x "${TMP}/.cache/gitleaks-${version}"
+if (cd "${TMP}" && sh tools/secrets.sh scan >/dev/null 2>&1) || [ -e "${TMP}/lance" ]; then
+    echo "ÉCHEC : un exécutable non vérifié du cache a été lancé" >&2
+    fail=1
+fi
+
+echo "secrets-test — archive altérée en cache : la porte refuse, même sur un dépôt sain"
+(cd "${TMP}" && git rm -q -f config.ini && git -c user.name=t -c user.email=t@t commit -q -m "chore: retrait" && \
+    git checkout -q --orphan sain && git -c user.name=t -c user.email=t@t commit -q -m "chore: sain" && git branch -q -D "$(git for-each-ref --format='%(refname:short)' refs/heads | grep -vx sain)")
+if ! (cd "${TMP}" && sh tools/secrets.sh scan >/dev/null 2>&1); then
+    echo "ÉCHEC : le dépôt de contrôle devrait être sain" >&2
+    fail=1
+fi
+trouvee=0
+for archive in "${TMP}"/.cache/gitleaks-*.tar.gz; do
+    [ -f "${archive}" ] || continue
+    trouvee=1 ; printf 'x' >> "${archive}"
+done
+if [ "${trouvee}" -eq 1 ]; then
+    if sortie="$(cd "${TMP}" && sh tools/secrets.sh scan 2>&1)"; then
+        echo "ÉCHEC : une archive altérée a été acceptée" >&2
+        fail=1
+    fi
+    case "${sortie}" in
+        *"empreinte SHA-256"*) ;;
+        *) echo "ÉCHEC : refus sans rapport avec l'empreinte : ${sortie}" >&2 ; fail=1 ;;
+    esac
+fi
+
 if [ "${fail}" -ne 0 ]; then
     echo "secrets-test : ÉCHEC." >&2
     exit 1

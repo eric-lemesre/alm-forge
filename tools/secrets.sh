@@ -18,7 +18,6 @@ GL_SHA_darwin_arm64="b40ab0ae55c505963e365f271a8d3846efbc170aa17f2607f13df610a9a
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "${ROOT}"
-BIN="${ROOT}/.cache/gitleaks-${GL_VERSION}"
 
 plateforme() {
     _os="$(uname -s)"
@@ -47,27 +46,34 @@ sha256_of() {
     fi
 }
 
+# L'archive reste en cache et son empreinte est revérifiée à CHAQUE exécution ;
+# le binaire en est extrait pour cette seule exécution. Un exécutable laissé en
+# cache serait lancé sans contrôle, or la CI restaure ce cache.
 obtenir_gitleaks() {
-    # 1. binaire épinglé déjà en cache ;
-    if [ -x "${BIN}" ]; then return 0; fi
-    # 2. téléchargement épinglé si la plateforme est couverte ;
     _pf="$(plateforme)" || return 1
     eval "_sha=\${GL_SHA_${_pf}:-}"
     [ -n "${_sha}" ] || return 1
-    _archive="gitleaks_${GL_VERSION}_${_pf}.tar.gz"
+    _archive="${ROOT}/.cache/gitleaks-${GL_VERSION}_${_pf}.tar.gz"
     mkdir -p "${ROOT}/.cache"
-    echo "Téléchargement de gitleaks ${GL_VERSION} (${_pf})…" >&2
-    curl -fsSL -o "${ROOT}/.cache/${_archive}" \
-        "https://github.com/gitleaks/gitleaks/releases/download/v${GL_VERSION}/${_archive}" || return 1
-    set -- $(sha256_of "${ROOT}/.cache/${_archive}")
-    if [ "$1" != "${_sha}" ]; then
-        echo "ERREUR : empreinte SHA-256 de l'archive gitleaks invalide." >&2
-        rm -f "${ROOT}/.cache/${_archive}"
+    EXTRAIT="$(mktemp -d "${ROOT}/.cache/extrait.XXXXXX")" || return 1
+    trap 'rm -rf "${EXTRAIT}"' EXIT
+    trap 'exit 130' INT TERM
+    if [ ! -f "${_archive}" ]; then
+        echo "Téléchargement de gitleaks ${GL_VERSION} (${_pf})…" >&2
+        curl -fsSL -o "${EXTRAIT}/archive" \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${GL_VERSION}/gitleaks_${GL_VERSION}_${_pf}.tar.gz" || return 1
+        mv "${EXTRAIT}/archive" "${_archive}" || return 1
+    fi
+    set -- $(sha256_of "${_archive}")
+    if [ "${1:-}" != "${_sha}" ]; then
+        echo "ERREUR : empreinte SHA-256 de l'archive gitleaks invalide, archive supprimée." >&2
+        rm -f "${_archive}"
         exit 1
     fi
-    tar -xzf "${ROOT}/.cache/${_archive}" -C "${ROOT}/.cache" gitleaks
-    mv "${ROOT}/.cache/gitleaks" "${BIN}"
-    rm -f "${ROOT}/.cache/${_archive}"
+    tar -xzf "${_archive}" -C "${EXTRAIT}" gitleaks || return 1
+    # Binaire laissé par les versions précédentes de ce script, jamais vérifié.
+    rm -f "${ROOT}/.cache/gitleaks-${GL_VERSION}"
+    BIN="${EXTRAIT}/gitleaks"
 }
 
 MODE="${1:-scan}"

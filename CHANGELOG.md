@@ -17,6 +17,17 @@ versionnement : [SemVer](https://semver.org/lang/fr/).
 
 ### Corrigé
 
+- **Empreinte de gitleaks revérifiée à chaque exécution** (exigence
+  `req~detection-secrets~1`, revue de sécurité) : `tools/secrets.sh` lançait
+  le binaire resté dans `.cache`, que la CI restaure, sans le contrôler. Il
+  garde désormais l'archive, la vérifie, et en extrait le binaire à chaque
+  fois.
+- **Voie complète rouge à la naissance d'un projet anglophone** (exigence
+  `req~coherence-choix-instanciation~1`, constaté sur un projet instancié en
+  `--langue en`) : `tools/gouvernance-test.sh` et `tools/locale-test.sh`
+  fabriquent des données en français, que le lexique anglais ne reconnaît
+  pas. Ils prennent alors le vocabulaire bilingue, et le test d'instanciation
+  joue désormais les deux tests dans un projet anglophone.
 - **Angles morts de la porte de journalisation** (exigences
   `req~journalisation-verifiee~1` et `req~journal-erreur-sans-debug~2`,
   D-2026-12-01, constaté à l'essai sur un projet aval) : la porte voit

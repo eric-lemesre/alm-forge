@@ -276,6 +276,16 @@ esac
 (cd "${TD}" && sh tools/oft.sh trace >/dev/null && sh tools/checks.sh >/dev/null) || {
     echo "ÉCHEC [D] : portes non vertes en langue en" >&2 ; fail=1
 }
+# Les tests d'outillage qui fabriquent des données en français doivent passer
+# aussi sous le lexique anglais (req~coherence-choix-instanciation~1) : la voie
+# complète d'un projet anglophone naissait rouge.
+for t in gouvernance-test locale-test; do
+    (cd "${TD}" && sh "tools/${t}.sh") > "${TD}/journal-test" 2>&1 || {
+        echo "ÉCHEC [D] : ${t} échoue dans un projet anglophone :" >&2
+        tail -n 5 "${TD}/journal-test" | sed 's/^/  | /' >&2 ; fail=1
+    }
+done
+rm -f "${TD}/journal-test"
 (cd "${TD}" && sh tools/adr-new.sh premiere-decision >/dev/null && \
     [ -f docs/adr/0001-premiere-decision.md ]) || {
     echo "ÉCHEC [D] : adr-new doit fonctionner sans templates/fr" >&2 ; fail=1

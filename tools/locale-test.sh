@@ -34,6 +34,14 @@ if [ -z "${LANGUE}" ]; then
 fi
 echo "locale-test — comparaison ${LANGUE} / C"
 
+# Les données de synthèse sont en français. Dans un projet instancié en « en »,
+# le lexique installé ne les reconnaîtrait pas : on y prend le vocabulaire
+# bilingue. Les langues « fr » et « fr-en » gardent le lexique installé.
+LANGUE_INSTALLEE="$(. "${ROOT}/tools/lexique.sh"; echo "${LEXIQUE_LANGUE}")"
+if [ "${LANGUE_INSTALLEE}" = "en" ]; then
+    LEXIQUE_LANGUE="fr-en" ; export LEXIQUE_LANGUE
+fi
+
 D="${TMP}/depot"
 mkdir -p "${D}"
 for entree in "${ROOT}"/* "${ROOT}"/.[!.]* "${ROOT}"/..?*; do
