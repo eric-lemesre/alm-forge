@@ -138,6 +138,7 @@ etape "journaux"           sh tools/journaux.sh
 etape "feuille de route"   sh tools/todo.sh
 etape "avancement"         sh tools/avancement.sh
 etape "constats de revue"  sh tools/revues.sh
+etape "pré-requis de revue" sh tools/revue-prerequis.sh
 etape "audit"              sh tools/audit.sh
 etape "badges"             sh tools/badges.sh
 etape "anti-dérive"        sh tools/derive.sh
@@ -166,6 +167,7 @@ test — lanceur	sh tools/ci-test.sh
 test — anti-secrets	sh tools/secrets-test.sh
 test — données	sh tools/donnees-test.sh
 test — liens	sh tools/liens-test.sh
+test — pré-requis de revue	sh tools/revue-prerequis-test.sh
 test — périmètre	sh tools/perimetre-test.sh
 test — anti-dérive	sh tools/derive-test.sh
 test — cohérence	sh tools/checks-test.sh

@@ -12,6 +12,10 @@
   soldés** (dix corrigés, un en partie rejeté motivé), plus un défaut trouvé
   en corrigeant.
 
+## Pré-requis
+
+Aucun : revue antérieure à la règle R11.
+
 ## Constats
 
 | # | Sévérité | Constat | Verdict | Résolution |

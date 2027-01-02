@@ -7,6 +7,10 @@ versionnement : [SemVer](https://semver.org/lang/fr/).
 
 ### Ajouté
 
+- **Pré-requis de revue consignés** (exigence `req~prerequis-de-revue~1`,
+  ADR-0025) : chaque projet déclare ses référentiels
+  de revue, chaque fiche dit lesquels le relecteur a lus, et la
+  porte `tools/revue-prerequis.sh` refuse celle qui ne le dit pas.
 - **Répercussion du gabarit dans les projets** (exigences
   `req~copies-du-gabarit-verifiees~1` et `req~repercussion-outillee~1`,
   ADR-0024) : `tools/aligner.sh` dit quels projets sont en retard et prépare

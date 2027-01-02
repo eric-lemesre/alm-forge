@@ -101,6 +101,36 @@ Covers:
 
 Needs: impl, utest
 
+## Pré-requis de revue consignés
+
+`req~prerequis-de-revue~1`
+
+**Statut : approuvée**
+
+Toute fiche de revue de code DOIT consigner, pour chaque passe, les
+référentiels lus par le relecteur avec leur version, date ou empreinte, et
+l'état de la passe.
+
+Rationale:
+Une revue menée sans les règles du sujet ni les exigences du projet rend de
+faux défauts et laisse passer les vrais : 31 constats rejetés sur 38 dans un
+projet instancié. Le gabarit ne dit pas lesquels lire : chaque projet les
+déclare.
+
+Critères d'acceptation :
+
+- Étant donné une fiche sans section de pré-requis, quand la porte s'exécute,
+  alors elle échoue en citant la fiche.
+- Étant donné une passe dont aucun référentiel n'est identifié, ou d'un état
+  inconnu, quand la porte s'exécute, alors elle échoue en citant la ligne.
+- Étant donné une fiche qui se déclare antérieure à la règle, quand la porte
+  s'exécute, alors elle passe.
+
+Covers:
+- feat~documentation-verifiee~1
+
+Needs: impl, utest
+
 ## Badges autonomes, sans service tiers
 
 `req~badges-autonomes~1`

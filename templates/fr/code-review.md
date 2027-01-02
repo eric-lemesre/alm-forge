@@ -7,6 +7,15 @@
 - **Relecteur** : {{ humain, ou modèle utilisé }}
 - **Verdict global** : {{ approuvé / approuvé avec réserves / refusé }}
 
+## Pré-requis
+
+<!-- Une ligne par passe. Référentiels : ceux du sujet, déclarés dans
+     docs/revues/README.md, avec leur version, leur date ou leur empreinte. -->
+
+| Question | Référentiels lus (version) | État |
+| --- | --- | --- |
+| {{ question posée }} | {{ référentiel et version }} | rendue / perdue |
+
 ## Constats
 
 | # | Sévérité | Constat | Verdict | Résolution |

@@ -22,6 +22,24 @@ mesurent la vérité.
   mécanique si outillables, sinon dans le contrat d'agents, avec référence à la
   revue d'origine en commentaire de la règle.
 
+## Les pré-requis de la revue
+
+<!-- [impl->req~prerequis-de-revue~1] -->
+
+- Le relecteur, humain ou outillé, lit d'abord les **référentiels du sujet** :
+  les normes, guides, règles d'équipe ou compétences d'agent que le projet
+  déclare dans `docs/revues/README.md`. Un relecteur qui ne peut pas les
+  ouvrir en reçoit le texte.
+- Il lit aussi les exigences et les décisions du projet, qui **priment** : un
+  choix voulu n'est pas un défaut.
+- Il a accès au dépôt entier en lecture : un constat « il manque un contrôle »
+  formulé sur un extrait est le plus souvent faux.
+- Une passe porte **une question précise**, jamais « trouve les défauts ».
+  Chaque constat est ensuite contesté, puis vérifié dans le code.
+- La fiche consigne, par passe, la question, les référentiels lus avec ce qui
+  les identifie — version, date ou empreinte — et l'état (rendue ou perdue).
+  `tools/revue-prerequis.sh` refuse la fiche qui ne le dit pas.
+
 ## Le suivi consolidé des constats
 
 <!-- [impl->req~suivi-constats-revue~1] -->

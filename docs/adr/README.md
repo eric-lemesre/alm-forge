@@ -80,3 +80,4 @@ Proposé ──▶ Accepté ──▶ Déprécié
 | [0022](0022-journaliser-selon-des-regles-verifiees.md) | Journaliser selon des règles vérifiées dans les projets Rust | Accepté |
 | [0023](0023-journal-en-fichier-tourne-par-logrotate.md) | Écrire le journal dans un fichier par défaut, tourné par logrotate | Accepté |
 | [0024](0024-repercuter-le-gabarit-par-manifeste.md) | Répercuter les corrections du gabarit par un manifeste et un outil d'alignement | Accepté |
+| [0025](0025-exiger-les-referentiels-du-sujet-avant-toute-revue.md) | Exiger les référentiels du sujet avant toute revue de code | Accepté |

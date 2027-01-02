@@ -7,6 +7,15 @@
 - **Reviewer**: {{ human, or model used }}
 - **Overall verdict**: {{ approved / approved with reservations / rejected }}
 
+## Prerequisites
+
+<!-- One row per pass. References: those of the subject, declared in
+     docs/revues/README.md, with their version, date or fingerprint. -->
+
+| Question | References read (version) | State |
+| --- | --- | --- |
+| {{ question asked }} | {{ reference and version }} | completed / lost |
+
 ## Findings
 
 | # | Severity | Finding | Verdict | Resolution |
