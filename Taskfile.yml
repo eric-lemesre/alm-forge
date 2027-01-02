@@ -44,6 +44,11 @@ tasks:
     cmds:
       - sh tools/liens.sh
 
+  revue-prerequis:
+    desc: Référentiels lus consignés dans chaque fiche de revue (R11)
+    cmds:
+      - sh tools/revue-prerequis.sh
+
   audit:
     desc: "Périmètre de l'audit de réalisation : task audit [-- --ecrire|--squelette <domaine>]"
     cmds:

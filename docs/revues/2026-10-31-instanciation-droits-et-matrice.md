@@ -9,6 +9,10 @@
 - **Verdict global** : approuvé avec réserves. Les quatre constats sont
   soldés : trois corrigés, un rejeté avec motif.
 
+## Pré-requis
+
+Aucun : revue antérieure à la règle R11.
+
 ## Constats
 
 | # | Sévérité | Constat | Verdict | Résolution |

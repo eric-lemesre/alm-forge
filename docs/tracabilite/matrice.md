@@ -118,9 +118,18 @@ Vue de synthèse, informative : elle n'ajoute aucun contrôle à `task trace` (O
 - Niveau normatif : DOIT
 - Needs: impl, utest
 - Couvertures réelles (3) :
-  - `impl` — docs/methode/07-revue-et-recette.md:27
+  - `impl` — docs/methode/07-revue-et-recette.md:45
   - `utest` — tools/gouvernance-test.sh:8
   - `impl` — tools/revues.sh:2
+
+#### `req~prerequis-de-revue~1`
+
+- Niveau normatif : DOIT
+- Needs: impl, utest
+- Couvertures réelles (3) :
+  - `impl` — docs/methode/07-revue-et-recette.md:27
+  - `utest` — tools/revue-prerequis-test.sh:3
+  - `impl` — tools/revue-prerequis.sh:2
 
 #### `req~badges-autonomes~1`
 
@@ -478,7 +487,7 @@ Vue de synthèse, informative : elle n'ajoute aucun contrôle à `task trace` (O
 
 ### Bilan (couvertures réelles)
 
-52/52 exigence(s) testable(s) couverte(s) par au moins une trace réelle (100.0 %).
+53/53 exigence(s) testable(s) couverte(s) par au moins une trace réelle (100.0 %).
 
 ## 2. L'inverse — outillage sans exigence
 
@@ -515,5 +524,5 @@ Fichiers d'outillage (`tools/`, hooks git, gabarits de forge) qui ne portent AUC
 - `tools/bump.sh`
 - `tools/journaux-revisions-editoriales.txt`
 
-**Total : 13/80 fichier(s) d'outillage sans trace de traçabilité.**
+**Total : 13/82 fichier(s) d'outillage sans trace de traçabilité.**
 

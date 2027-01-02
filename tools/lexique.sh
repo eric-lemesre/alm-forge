@@ -172,6 +172,10 @@ lex_def SEVERITE_BASSE   "basse"   "low"
 lex_def REVUE_OUVERT     "Ouvert"  "Open"
 lex_def REVUE_CORRIGE    "Corrigé" "Fixed"
 lex_def REVUE_REJETE     "Rejeté"  "Rejected"
+lex_def REVUE_PREREQUIS  "Pré-requis" "Prerequisites"
+lex_def REVUE_ANTERIEURE "Aucun : revue antérieure" "None: earlier review"
+lex_def PASSE_RENDUE     "rendue"  "completed"
+lex_def PASSE_PERDUE     "perdue"  "lost"
 
 # ---------------------------------------------------------------------------
 # Feuille de route (méthode, ch. 12). Les pastilles ne se traduisent pas ; le

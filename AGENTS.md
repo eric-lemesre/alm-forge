@@ -22,6 +22,7 @@
 | R6 | Un ADR accepté est immuable et comporte une section Vérification | `tools/checks.sh` |
 | R7 | Toute porte documentée est câblée en CI, ou marquée « non câblée » avec raison et échéance | revue, `docs/methode/04-tracabilite.md` |
 | R8 | Un artefact généré ne s'édite jamais à la main ; il se régénère | `tools/derive.sh` (suivi par git, puis régénéré et comparé) |
+| R11 | Aucune revue de code sans ses pré-requis : lire d'abord les référentiels du sujet, les exigences et les décisions du projet, et consigner les référentiels dans la fiche (méthode, ch. 7, ADR-0025) | `tools/revue-prerequis.sh` |
 
 ## 2. Boucle de travail
 
@@ -38,7 +39,7 @@
 8. Commit conventionnel portant l'identifiant d'exigence et les trailers de
    la politique R0 (`IA:`, `Responsable:`, `Relu-par:` le cas échéant).
 9. Pull request : la checklist du modèle est la Definition of Done.
-10. Solder la revue (chaque constat : corrigé ou rejeté motivé) — la porte
+10. Mener la revue, référentiels lus d'abord (R11), puis la solder (chaque constat : corrigé ou rejeté motivé) — la porte
     refuse une sévérité haute sans verdict.
 11. Porter le verdict d'audit des exigences touchées (`docs/audit/`) : la
     traçabilité dit que le maillon existe, l'audit dit qu'il tient.
@@ -73,6 +74,7 @@ dans `tools/*.sh`, appelables directement sans aucun runner.
 | `task check` | `sh tools/checks.sh` | contrôles de cohérence (ADR, templates, version) |
 | `task secrets` | `sh tools/secrets.sh scan` | porte anti-secrets (gitleaks épinglé, ADR-0012) |
 | `task liens` | `sh tools/liens.sh` | intégrité des liens internes de la documentation |
+| `task revue-prerequis` | `sh tools/revue-prerequis.sh` | référentiels lus consignés dans chaque fiche de revue (R11) |
 | `task audit` | `sh tools/audit.sh` | périmètre de l'audit de réalisation (`--squelette <domaine>`) |
 | `task derive` | `sh tools/derive.sh` | anti-dérive des artefacts générés |
 | `task matrice` | `sh tools/matrice.sh` | matrice de traçabilité (**informative**, absente de `task ci`) dans `docs/tracabilite/matrice.md` |

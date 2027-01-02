@@ -4,6 +4,10 @@
 - **Relecteur** : Kimi (kimi-cli 0.28.0)
 - **Verdict global** : approuvé avec réserves — **les sept constats sont soldés**
 
+## Pré-requis
+
+Aucun : revue antérieure à la règle R11.
+
 ## Constats
 
 | # | Sévérité | Constat | Verdict | Résolution |
